@@ -1,0 +1,10 @@
+bazel_dep(name = "rules_license")
+single_version_override(
+    module_name = "rules_license",
+    patch_strip = 1,
+    patches = [
+        # https://github.com/bazelbuild/rules_license/issues/145
+        "//:rules_license-rules_python-is-required-currently.patch",
+    ],
+    version = "1.0.0",
+)
